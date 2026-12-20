@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#211a2b">
+<meta name="description" content="SŌLACE — your personal offline audio library">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<title>SŌLACE — Your audio space</title>
+</head>
+<body>
+<header class="hero">
+  <div class="brand-row"><div><div class="brand">SŌLACE</div><div class="eyebrow">YOUR PERSONAL AUDIO SPACE</div></div><span class="moon">☾</span></div>
+  <p>A little space for the sounds you love.</p>
+  <div class="stats"><span id="trackCount">0 tracks</span><span id="playlistCount">0 playlists</span></div>
+</header>
+
+<nav class="tabs" aria-label="Main navigation">
+  <button class="tab active" data-page="home">⌂ Home</button>
+  <button class="tab" data-page="library">♫ Library</button>
+  <button class="tab" data-page="playlists">▤ Playlists</button>
+  <button class="tab" data-page="settings">⚙ Settings</button>
+</nav>
+
+<main>
+<section id="page-home" class="page">
+  <article class="panel">
+    <h2>Import audio</h2>
+    <p class="muted">Choose audio files stored on your phone. SŌLACE keeps them in this browser on this device for offline listening.</p>
+    <label class="button primary file-label">＋ Choose audio files<input id="audioInput" type="file" accept="audio/*" multiple></label>
+    <p id="importStatus" class="status" role="status">No account or subscription required.</p>
+  </article>
+
+  <article class="panel">
+    <h2>Save a YouTube playlist</h2>
+    <p class="muted">Save the playlist link and open it later. This does not download or extract YouTube audio.</p>
+    <label class="sr-only" for="youtubeUrl">YouTube playlist URL</label>
+    <input id="youtubeUrl" type="url" placeholder="Paste YouTube playlist URL">
+    <label class="sr-only" for="youtubeName">Playlist name</label>
+    <input id="youtubeName" type="text" placeholder="Playlist name (optional)">
+    <button id="saveYoutube" class="button primary full">Save playlist link</button>
+    <p id="youtubeStatus" class="status" role="status"></p>
+  </article>
+
+  <div class="section-heading"><h2>Your playlists</h2><button id="createPlaylist" class="button secondary">＋ New</button></div>
+  <div id="homePlaylists" class="playlist-grid"></div>
+  <article class="panel"><h2>Recently added</h2><div id="recentTracks" class="track-list empty">Your imported audio will appear here.</div></article>
+</section>
+
+<section id="page-library" class="page hidden">
+  <div class="section-heading"><h1>My audio</h1><span id="libraryCount" class="muted"></span></div>
+  <input id="search" type="search" placeholder="⌕ Search your audio">
+  <div id="libraryTracks" class="track-list"></div>
+</section>
+
+<section id="page-playlists" class="page hidden">
+  <div class="section-heading"><h1>My playlists</h1><button id="createPlaylist2" class="button primary">＋ New playlist</button></div>
+  <div id="allPlaylists" class="track-list"></div>
+  <article id="playlistDetail" class="panel hidden"></article>
+</section>
+
+<section id="page-settings" class="page hidden">
+  <h1>Settings</h1>
+  <article class="panel">
+    <h2>Storage</h2><p id="storageInfo" class="muted">Checking storage…</p>
+    <button id="requestPersistence" class="button secondary full">Request protected browser storage</button>
+    <p class="tiny muted">Browser storage may still be cleared through device settings. Export a backup occasionally.</p>
+  </article>
+  <article class="panel">
+    <h2>Your library data</h2>
+    <button id="exportBackup" class="button secondary full">Export library backup</button>
+    <label class="button secondary full file-label">Import library backup<input id="importBackup" type="file" accept="application/json"></label>
+    <button id="clearAudio" class="button danger full">Delete all imported audio</button>
+  </article>
+  <article class="panel"><h2>About SŌLACE</h2><p class="muted">Free personal audio library. No account, subscription, or premium features. Audio files stay on your device.</p></article>
+</section>
+</main>
+
+<footer class="player panel" id="playerPanel">
+  <div class="player-heading"><strong>Now playing</strong><span id="playStatus" class="muted">Nothing playing</span></div>
+  <div id="nowTitle" class="now-title">Choose a track ♡</div>
+  <audio id="audio" controls preload="metadata"></audio>
+  <div class="player-buttons">
+    <button id="previous" class="button secondary" aria-label="Previous track">⏮</button>
+    <button id="playPause" class="button primary">▶ Play</button>
+    <button id="next" class="button secondary" aria-label="Next track">⏭</button>
+  </div>
+  <div class="player-buttons">
+    <button id="repeat" class="button secondary">↻ Repeat off</button>
+    <button id="shuffle" class="button secondary">⤨ Shuffle off</button>
+  </div>
+  <div class="timer-row"><input id="sleepMinutes" type="number" min="1" max="240" placeholder="Sleep timer (minutes)"><button id="setSleep" class="button secondary">Set</button></div>
+  <div id="sleepStatus" class="tiny muted center">Sleep timer off</div>
+</footer>
+<p class="footer-note">SŌLACE ♡ your sounds, your space.</p>
+<script src="app.js" defer></script>
+</body>
+</html>
